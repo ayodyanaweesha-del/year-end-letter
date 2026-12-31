@@ -1,85 +1,152 @@
-<!doctype html>
+<
+<!DOCTYPE html>
 <html lang="si">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f0e5">
-    <meta name="description" content="A personal year-end letter, kept close.">
-    <title>අද වසරක අවසානය</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+Sinhala:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <main class="page-shell">
-      <header class="masthead">
-        <a class="wordmark" href="#" aria-label="වසරක අවසානය">
-          <span class="wordmark-mark" aria-hidden="true">✳</span>
-          <span>වසරක අවසානය</span>
-        </a>
-      </header>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter to 2027 | Naveesha</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 12px;
+ display:flex;justify-content:center;align-items:center;
+ background:radial-gradient(circle,#35664a,#09281c);
+ color:#f4e6bd;font-family:Georgia,serif;
+}
+.scene{width:100%;max-width:430px;text-align:center}
+h1{color:#e8cf8b;font-size:29px;letter-spacing:2px}
+.sub{font-size:14px;color:#e3d4a9;margin-bottom:65px}
+.envelope{
+ width:min(310px,90vw);height:205px;margin:auto;
+ position:relative;cursor:pointer;
+ background:linear-gradient(145deg,#23734a,#063c29);
+ border:2px solid #d7b45e;border-radius:5px;
+ box-shadow:0 18px 35px #0008;
+}
+.envelope:before,.envelope:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(145deg,transparent 49.5%,#b18c43 50%,transparent 50.8%);
+}
+.envelope:after{transform:scaleX(-1)}
+.flap{
+ position:absolute;top:0;left:0;width:0;height:0;
+ border-left:155px solid transparent;
+ border-right:155px solid transparent;
+ border-top:115px solid #2b8856;
+ transform-origin:top;transition:transform 1s;
+ z-index:5;filter:drop-shadow(0 2px 3px #0005)
+}
+.seal{
+ position:absolute;z-index:8;top:58%;left:50%;
+ transform:translate(-50%,-50%);
+ width:59px;height:59px;border-radius:50%;
+ display:grid;place-items:center;
+ background:radial-gradient(circle,#f4dfa1,#a77b2d);
+ color:#17472f;font-size:27px;
+ border:3px solid #f7e6b8;
+ transition:.5s;
+}
+.letter{
+ position:absolute;z-index:2;left:5px;bottom:10px;
+ width:calc(100% - 10px);height:0;overflow:hidden;
+ background:#fff5dc;color:#423728;border-radius:4px;
+ transition:height 1.2s,bottom 1.2s;
+}
+.letter-content{
+ padding:25px 17px;opacity:0;
+ transition:opacity .8s 1s;
+ font-size:15px;line-height:1.9;
+ white-space:pre-line;
+}
+.letter-content h2{color:#17623e;font-size:23px}
+.ending{color:#17623e;font-weight:bold;font-size:18px}
+.signature{color:#98732e;font-style:italic;font-size:24px}
+.signature small{font-size:20px}
+.scene.open .flap{transform:rotateX(180deg);z-index:1}
+.scene.open .seal{opacity:0;transform:translate(-50%,-50%) scale(0)}
+.scene.open .letter{
+ height:min(72vh,680px);bottom:25px;
+ overflow-y:auto;z-index:10
+}
+.scene.open .letter-content{opacity:1}
+.hint{margin-top:38px;color:#f0d99c;animation:glow 2s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 15px #ffe6a1}}
+.footer{margin-top:45px;font-size:12px;color:#d7c99f}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+<h1>A Letter to 2027</h1>
+<div class="sub">A little wish from my heart ✨</div>
 
-      <section class="writing-area" id="writing-area" aria-label="වසර අවසානයේ ලිපිය">
-        <div class="letter-meta">
-          <span class="letter-label"><span class="live-dot" aria-hidden="true"></span> ඔබේ ලිපිය</span>
-        </div>
+<div class="envelope" id="envelope" role="button" tabindex="0"
+ aria-label="Open the letter">
+ <div class="letter">
+  <div class="letter-content">
+   <h2>🌸 2027 නුඹට ලියමි... 🤍</h2>
 
-        <div class="envelope-launcher">
-          <button class="envelope-button" id="open-letter" type="button" aria-expanded="false" aria-controls="letter">
-            <span class="envelope" aria-hidden="true">
-              <span class="envelope-paper"></span>
-              <span class="envelope-body"></span>
-              <span class="envelope-flap"></span>
-              <span class="envelope-seal">✳</span>
-              <span class="envelope-name">𝓝𝓪𝓿𝓮𝓮𝓼𝓱𝓪<br>𝔀𝓲𝓳𝓮𝔀𝓪𝓻𝓭𝓱𝓪𝓷𝓪</span>
-            </span>
-            <span class="envelope-instruction">ලිපිය විවෘත කරන්න</span>
-          </button>
-        </div>
+ගෙවී ගිය වසරේ මතක අතරින්,
+සිනහවක් මෙන්ම කඳුළක් ද අරගෙන,
+අහිමි වූ දේවල්වලට සමුදී,
+අලුත් බලාපොරොත්තුවක් හදවතේ තබාගෙන...
 
-        <article class="letter" id="letter">
-          <div class="letter-content" aria-label="ඔබේ සිංහල ලිපිය"><pre class="letter-text">               අද වසරක අවසානය
-               වසන්තය උදාවන්නට
-               පැය කිහිපයක හෝරාව 
-               කාල ගන්ගාව හෙමින් ගලා යන 
-               ගෙවුනු ජීවිත නවකතා මාලාවේ  
-               හමුවුනා ජීවීන් කොට්ටාසයක 
-               මතක සටහන් පොදි බැඳන් 
-               මමත් පෝළිමේ කොනක බංකුවක් උඩ.
+නුඹ එනතුරු මඟ බලා සිටිමි,
+නොලියූ කතාවක අලුත් පිටුවක් ලෙසින්,
+බොඳ වූ සිහිනවලට පාට දෙන්නට,
+නැවතුණු ගමනට පණ දෙන්නට...
 
-ඉතින් 2026 අවුරුද්දට ලියැවුණු ජීවිතේ කියන නවකතා පොතේ අවසාන පරිච්ඡේදයට මම මෙසේ සටහනක් තබමි. කිමෙක්ද යත් 2026 වර්ෂ ආරම්භයේ සිට අවසානය දක්වා මතක පිටු අතර සැඟවුණු සිනහව ද, කඳුලු ද එසේම අහිමි වූ දෙය වෙනුවට ලැබුණු දේ ගැන සතුටු වන්නට කියාදුන්
-                      2026 හමුවූ සියලු පිරිස් හට ස්තූතියි.! 
+පතන්නේ නැත මල් වැසි පමණක්,
+කටු අතු අතරත් හිනැහෙන්නට ශක්තියක්,
+වැටෙන හැම මොහොතක නැඟිටින්නට දිරියක්,
+හදවතට සැනසීමක්, ජීවිතයට අරුතක්...
 
-                        නොදන්නා මාවතක
-                        පියනගන්නට,  
-                        මේ වසර අවසානය තෙක් 
-                        මා පසුපසින් හිඳ 
-                        මට සහයදුන් සියලුම 
-                        හිත මිත්‍රාදීන්ට, ක
-                        ලබන්නට නියමිතව ඇති 
-                        නව වසර සතුට ගෙන දෙන 
-                        සුභදායී නව වසරක් වේවායි 
-                         මම ප්‍රාර්ථනා කරමි.!      
-               
-                                                       𝓝𝓪𝓿𝓮𝓮𝓼𝓱𝓪
-                                                              𝔀𝓲𝓳𝓮𝔀𝓪𝓻𝓭𝓱𝓪𝓷𝓪</pre></div>
-        </article>
+මගේ ආදරණීයයන්ගේ මුහුණුවල
+සිනහව කිසිදා මැකී නොයාවා,
+මගේ පුංචි සිහින එකින් එක
+සැබෑ වන දවසක් උදා වේවා...
 
-        <div class="letter-actions">
-          <div class="action-buttons">
-            <button class="button button-primary" id="print-letter" type="button">
-              <span aria-hidden="true">↗</span> මුද්‍රණය කරන්න
-            </button>
-          </div>
-        </div>
-      </section>
+ඉතින් 2027...
+නුඹ මට තවත් එක වසරක් නොවී,
+ජීවිතය ලස්සන කළ මතකයක් වෙයන්...
+හඬන්නට හේතු අඩු කර,
+හිනැහෙන්නට හේතු වැඩි කරන,
+මගේ ජීවිතයේ ලස්සනම පරිච්ඡේදය වෙයන්... 🥹❤️
 
-      <footer class="page-footer">
-        <span>2026 වසරේ මතක සටහනක්</span>
-        <span>සුභ නව වසරක් වේවා!</span>
-      </footer>
-    </main>
-  </body>
+   <div class="ending">
+    සුබ නව වසරක් වේවා!<br>
+    Goodbye 2026,<br>
+    Welcome 2027. 🦋✨
+   </div>
+
+   <br>
+   <div style="color:#98732e;font-style:italic">With Love,</div>
+   <div class="signature">
+    𝓝𝓪𝓿𝓮𝓮𝓼𝓱𝓪<br>
+    <small>𝓦𝓲𝓳𝓮𝔀𝓪𝓻𝓭𝓱𝓪𝓷𝓪 ♡</small>
+   </div>
+  </div>
+ </div>
+ <div class="flap"></div>
+ <div class="seal">✦</div>
+</div>
+
+<div class="hint">✧ Touch the envelope to open ✧</div>
+<div class="footer">Made with love • 2027 💚</div>
+</div>
+
+<script>
+const scene=document.getElementById("scene");
+const envelope=document.getElementById("envelope");
+function openLetter(){
+ scene.classList.add("open");
+}
+envelope.addEventListener("click",openLetter);
+envelope.addEventListener("keydown",function(e){
+ if(e.key==="Enter"||e.key===" "){
+  e.preventDefault();
+  openLetter();
+ }
+});
+</script>
+</body>
 </html>
